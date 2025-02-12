@@ -30,7 +30,7 @@ class _SearchBarButtonState extends State<SearchBarButton> {
         });
       },
       child: Container(
-        padding: EdgeInsets.symmetric(vertical: 6, horizontal: 6),
+        padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 6),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
             color: ishover ? AppColors.proButton : Colors.transparent),
@@ -46,7 +46,7 @@ class _SearchBarButtonState extends State<SearchBarButton> {
             ),
             Text(
               widget.text,
-              style: TextStyle(color: AppColors.textGrey),
+              style: const TextStyle(color: AppColors.textGrey),
             )
           ],
         ),

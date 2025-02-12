@@ -12,13 +12,13 @@ class HomePage extends StatelessWidget {
         body: Row(
       children: [
         //side navbar
-        SideBar(),
+        const SideBar(),
         //using the expanded widget within the row allows the row to take the entire screen row
         Expanded(
           child: Column(
             children: [
               //search section
-              Expanded(
+              const Expanded(
                 child: SearchSection(),
               ),
               //footer

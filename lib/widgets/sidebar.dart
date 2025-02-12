@@ -54,7 +54,7 @@ class _SideBarState extends State<SideBar> {
                     isCollapsed: isCollapsed,
                     icon: Icons.cloud_outlined,
                     text: 'Library'),
-                Spacer(),
+                const Spacer(),
               ],
             ),
           ),
@@ -66,7 +66,7 @@ class _SideBarState extends State<SideBar> {
             },
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 300),
-              margin: EdgeInsets.symmetric(vertical: 20),
+              margin: const EdgeInsets.symmetric(vertical: 20),
               child: Icon(
                 isCollapsed
                     ? Icons.keyboard_arrow_right

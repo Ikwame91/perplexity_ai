@@ -1,0 +1,34 @@
+<!-- Check the Git Status
+Run the following command in your terminal inside the project folder:
+
+bash
+Copy code
+git status
+If .env appears under "Changes not staged for commit", it means it was tracked before but is now ignored.
+If it does not appear at all, it is either already ignored or not yet tracked.
+2. Check if .env is in the Repository History
+If you want to confirm whether .env was ever committed, run:
+
+bash
+Copy code
+git log --oneline -- .env
+If this returns any commit history, .env was committed at some point.
+If there’s no output, .env was never committed.
+3. Check Tracked Files
+Run:
+
+bash
+Copy code
+git ls-files | grep .env
+If .env appears in the list, Git is still tracking it.
+If no output, then it is ignored or never tracked.
+4. Remove .env from Git if Committed by Mistake
+If your .env file was committed, you should remove it from Git history to prevent exposing sensitive data:
+
+bash
+Copy code
+git rm --cached .env
+echo ".env" >> .gitignore  # Ensure it's ignored
+git commit -m "Removed .env from tracking"
+git push origin main  # Push changes
+If your .env file contains sensitive information, consider revoking API keys or credentials, as they may still be in the Git history. 🚀 -->

@@ -23,7 +23,7 @@ class MyApp extends StatelessWidget {
           ThemeData.dark().textTheme,
           //a theme where everything is dark and when there is a dark theme
           //flutter provides a white by default
-          
+           
         ),
       ),
       home: const HomePage(),
