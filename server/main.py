@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, WebSocket
 
 from pydantic_models.chat_body import ChatBody
 from services.llm_service import LLMService
@@ -9,6 +9,37 @@ app = FastAPI()
 search_service = SearchService()
 sort_source_services = SortSourceService()
 llm_service = LLMService()
+
+
+# chat websocket
+@app.websocket("/ws/chat")
+async def websocket_chat_endpoint(websocket: WebSocket):
+    await websocket.accept()
+
+    try:
+        data = await websocket.receive_json()
+        query = data.get("query")
+
+        # search the web and find appropriate sources
+        search_results = search_service.web_search(query)
+        # sort the sources
+        sorted_results = sort_source_services.sort_sources(query, search_results)
+        # print(sorted_results)
+        #send the response to the client
+        await websocket.send_json({
+            "type": "search_result","data": sorted_results
+        })
+        # generate the response using LLm
+        for chunk in llm_service.generate_response(query, sorted_results):
+            await websocket.send_json({
+                type: "content",
+                "data": chunk
+            })
+
+    except:
+        print("unexpected error occured")
+    finally:
+        await websocket.close()
 
 
 # chat

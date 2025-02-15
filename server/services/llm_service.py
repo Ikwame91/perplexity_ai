@@ -31,5 +31,7 @@ class LLMService:
         Please provide a comprehensive, detailed, well-cited accurate response using the above context. Think and readon deeply. 
         Ensure it answers the query the user is asking. Do not use your knowledge until it absolutely neccessary
         """
-        response = self.model.generate_content(full_prompt)
-        return response.text
+        response = self.model.generate_content(full_prompt,stream=True)
+        
+        for chunk in response:
+             yield chunk.text
