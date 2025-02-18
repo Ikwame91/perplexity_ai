@@ -1,3 +1,4 @@
+import asyncio
 from fastapi import FastAPI, WebSocket
 
 from pydantic_models.chat_body import ChatBody
@@ -17,6 +18,7 @@ async def websocket_chat_endpoint(websocket: WebSocket):
     await websocket.accept()
 
     try:
+        await asyncio.sleep(0.1)
         data = await websocket.receive_json()
         query = data.get("query")
 
@@ -25,16 +27,14 @@ async def websocket_chat_endpoint(websocket: WebSocket):
         # sort the sources
         sorted_results = sort_source_services.sort_sources(query, search_results)
         # print(sorted_results)
-        #send the response to the client
-        await websocket.send_json({
-            "type": "search_result","data": sorted_results
-        })
+        # send the response to the client
+        await asyncio.sleep(0.1)
+        await websocket.send_json({"type": "search_result", "data": sorted_results})
         # generate the response using LLm
+        print("Generating response")
         for chunk in llm_service.generate_response(query, sorted_results):
-            await websocket.send_json({
-                type: "content",
-                "data": chunk
-            })
+            await asyncio.sleep(0.1)
+            await websocket.send_json({"type": "content", "data": chunk})
 
     except:
         print("unexpected error occured")

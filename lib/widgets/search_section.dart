@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:perplexity_query_quest/services/chat_webservice.dart';
 import 'package:perplexity_query_quest/theme/colors.dart';
 import 'package:perplexity_query_quest/widgets/search_bar_button.dart';
 
@@ -11,6 +12,14 @@ class SearchSection extends StatefulWidget {
 }
 
 class _SearchSectionState extends State<SearchSection> {
+  final queryController = TextEditingController();
+
+  @override
+  void dispose() {
+    super.dispose();
+    queryController.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -28,7 +37,7 @@ class _SearchSectionState extends State<SearchSection> {
           height: 30,
         ),
         Container(
-          padding: EdgeInsets.all(16),
+          padding: const EdgeInsets.all(16),
           width: 700,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
@@ -37,8 +46,9 @@ class _SearchSectionState extends State<SearchSection> {
           ),
           child: Column(
             children: [
-              const TextField(
-                decoration: InputDecoration(
+              TextField(
+                controller: queryController,
+                decoration: const InputDecoration(
                     hintText: "Search anything....",
                     hintStyle: TextStyle(
                       color: AppColors.textGrey,
@@ -63,16 +73,21 @@ class _SearchSectionState extends State<SearchSection> {
                     ),
                     const SizedBox(width: 14),
                     const Spacer(),
-                    Container(
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        color: AppColors.submitButton,
-                        borderRadius: BorderRadius.circular(40),
-                      ),
-                      child: const Icon(
-                        Icons.arrow_forward,
-                        color: AppColors.background,
-                        size: 16,
+                    GestureDetector(
+                      onTap: () {
+                        ChatWebService().chat(queryController.text.trim());
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: AppColors.submitButton,
+                          borderRadius: BorderRadius.circular(40),
+                        ),
+                        child: const Icon(
+                          Icons.arrow_forward,
+                          color: AppColors.background,
+                          size: 16,
+                        ),
                       ),
                     )
                   ],
