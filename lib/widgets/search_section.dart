@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:perplexity_query_quest/pages/chatpage.dart';
 import 'package:perplexity_query_quest/services/chat_webservice.dart';
 import 'package:perplexity_query_quest/theme/colors.dart';
 import 'package:perplexity_query_quest/widgets/search_bar_button.dart';
@@ -76,6 +77,10 @@ class _SearchSectionState extends State<SearchSection> {
                     GestureDetector(
                       onTap: () {
                         ChatWebService().chat(queryController.text.trim());
+                        Navigator.of(context).push(MaterialPageRoute(
+                            builder: (context) => Chatpage(
+                                  question: queryController.text.trim(),
+                                )));
                       },
                       child: Container(
                         padding: const EdgeInsets.all(12),

@@ -14,8 +14,8 @@ class ChatWebService {
 
   ChatWebService._internal();
   // Stream controllers to handle the data from the server and update the UI
-  final _searchResultController = StreamController<Map<String, dynamic>>();
-  final _contentController = StreamController<Map<String, dynamic>>();
+  final _searchResultController = StreamController<Map<String, dynamic>>.broadcast();
+  final _contentController = StreamController<Map<String, dynamic>>.broadcast();
 
 // Getters for the streams to be used in the UI to listen to the data from the server and update the UI accordingly
   Stream<Map<String, dynamic>> get searchResultStream =>

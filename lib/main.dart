@@ -20,13 +20,18 @@ class MyApp extends StatelessWidget {
         scaffoldBackgroundColor: AppColors.background,
         colorScheme: ColorScheme.fromSeed(seedColor: AppColors.submitButton),
         textTheme: GoogleFonts.interTextTheme(
-          ThemeData.dark().textTheme,
+          ThemeData.dark().textTheme.copyWith(
+            bodyMedium: TextStyle(
+              color: AppColors.whiteColor,
+              fontSize: 16,
+            )
+          ),
           //a theme where everything is dark and when there is a dark theme
           //flutter provides a white by default
            
         ),
       ),
-      home: const HomePage(),
+      home: const HomePage()
     );
   }
 }

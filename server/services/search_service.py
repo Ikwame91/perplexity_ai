@@ -21,11 +21,11 @@ class SearchService:
                     results.append(
                         {
                             "title": result.get("title", ""),
-                            "url": result.get("url"),
-                            "content": content,
+                            "url": result.get("url", ""),
+                            "content": content or "",
                             # adding url and title displaying stuff on the internet we are going to add the sources becaus they give additional context to gemeni
                         }
                     )
             return results
         except Exception as e:
-            print( "Error in web search", e)
+            print("Error in web search", e)
