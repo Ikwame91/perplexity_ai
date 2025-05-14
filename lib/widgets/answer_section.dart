@@ -5,22 +5,26 @@ import 'package:perplexity_query_quest/services/chat_webservice.dart';
 import 'package:perplexity_query_quest/theme/colors.dart';
 
 class AnswerSection extends StatefulWidget {
-  const AnswerSection({super.key});
-
+  const AnswerSection({super.key, required this.chatService});
+final ChatWebService chatService;
   @override
   State<AnswerSection> createState() => _AnswerSectionState();
 }
 
 class _AnswerSectionState extends State<AnswerSection> {
+  
   String fullResponse = '';
-  @override
+    @override
   void initState() {
     super.initState();
-    ChatWebService().contentStream.listen((data){
-setState(() {
-  fullResponse += data['data'];
-});
-    });
+    widget.chatService.contentStream.listen((data) {
+      setState(() {
+        fullResponse += data['data'];
+      });
+    },onError: (e) {
+      print("Error receiving content: $e");
+    }
+    );
   }
   @override
   Widget build(BuildContext context) {

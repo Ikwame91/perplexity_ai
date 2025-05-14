@@ -3,7 +3,8 @@ import 'package:perplexity_query_quest/services/chat_webservice.dart';
 import 'package:perplexity_query_quest/theme/colors.dart';
 
 class SourcesSection extends StatefulWidget {
-  const SourcesSection({super.key});
+   SourcesSection({super.key, required this.chatService});
+  final ChatWebService chatService;
 
   @override
   State<SourcesSection> createState() => _SourcesSectionState();
@@ -11,15 +12,17 @@ class SourcesSection extends StatefulWidget {
 
 class _SourcesSectionState extends State<SourcesSection> {
   List<Map<String, dynamic>> searchResults = [];
-  @override
-  void initState() {
-    super.initState();
-    ChatWebService().searchResultStream.listen((data) {
-      setState(() {
-        searchResults.add(data['data']);
-      });
+ @override
+void initState() {
+  super.initState();
+  widget.chatService.connect();  // Ensure connection is established
+  widget.chatService.searchResultStream.listen((data) {
+     print("Received search results in SourcesSection: ${data['data']}");
+    setState(() {
+       searchResults.addAll(List<Map<String, dynamic>>.from(data['data']));
     });
-  }
+  });
+} 
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +60,7 @@ class _SourcesSectionState extends State<SourcesSection> {
               child: Column(
                 children: [
                   Text(
-                    res['title'],
+                    res['title']??"No title",
                     style: TextStyle(fontWeight: FontWeight.bold),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
@@ -66,7 +69,7 @@ class _SourcesSectionState extends State<SourcesSection> {
                     height: 8,
                   ),
                   Text(
-                    res['url'],
+                    res['url']?? "No sources",
                     style: TextStyle(
                       fontSize: 12,
                       color: Colors.grey,

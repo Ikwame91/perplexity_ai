@@ -21,12 +21,13 @@ async def websocket_chat_endpoint(websocket: WebSocket):
         await asyncio.sleep(0.1)
         data = await websocket.receive_json()
         query = data.get("query")
-
+        print(f"Received query: {query}")
         # search the web and find appropriate sources
         search_results = search_service.web_search(query)
+        print(search_results)
         # sort the sources
         sorted_results = sort_source_services.sort_sources(query, search_results)
-        # print(sorted_results)
+        print(sorted_results)
         # send the response to the client
         await asyncio.sleep(0.1)
         await websocket.send_json({"type": "search_result", "data": sorted_results})
@@ -36,10 +37,8 @@ async def websocket_chat_endpoint(websocket: WebSocket):
             await asyncio.sleep(0.1)
             await websocket.send_json({"type": "content", "data": chunk})
 
-    except:
-        print("unexpected error occured")
-    finally:
-        await websocket.close()
+    except Exception as e:
+        print(f"unexpected error occured: {e}")
 
 
 # chat

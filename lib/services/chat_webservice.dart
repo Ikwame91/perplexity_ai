@@ -14,7 +14,8 @@ class ChatWebService {
 
   ChatWebService._internal();
   // Stream controllers to handle the data from the server and update the UI
-  final _searchResultController = StreamController<Map<String, dynamic>>.broadcast();
+  final _searchResultController =
+      StreamController<Map<String, dynamic>>.broadcast();
   final _contentController = StreamController<Map<String, dynamic>>.broadcast();
 
 // Getters for the streams to be used in the UI to listen to the data from the server and update the UI accordingly
@@ -24,8 +25,14 @@ class ChatWebService {
 
   void connect() {
     _socket = WebSocket(Uri.parse("ws://localhost:8000/ws/chat"));
+    _socket!.connection.listen((state) {
+      print("Connection state: $state");
+    }, onError: (error) {
+      print("WebSocket error: $error");
+    });
 
     _socket!.messages.listen((message) {
+      print("Received message: $message");
       final data = json.decode(message);
       if (data['type'] == 'search_result') {
         _searchResultController.add(data);
@@ -36,6 +43,11 @@ class ChatWebService {
   }
 
   void chat(String query) {
+    if (_socket == null) {
+      print("WebSocket is not connected yet.");
+      return;
+    }
+      print("Sending query: $query");
     _socket!.send(json.encode({'query': query}));
   }
 }
